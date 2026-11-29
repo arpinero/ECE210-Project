@@ -1,0 +1,9 @@
+Waiting for project sweep PID 23107 to finish.
+Checking that both GPUs are idle.
+2026-11-29T20:38:33+00:00
+GPU 0, phase 1: starting 12 runs with 3 workers
+GPU 1, phase 1: starting 12 runs with 4 workers
+GPU 1, 4 workers: 171.2s, 280,171 tokens/s
+GPU 1, phase 2: starting 12 runs with 3 workers
+GPU 0, 3 workers: 203.7s, 235,559 tokens/s
+GPU 0, phase 2: starting 12 runs with 2 workers

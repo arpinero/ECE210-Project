@@ -22,5 +22,4 @@ __pycache__/
 /logs/
 /smoke_logs/
 /preflight_logs/
-*.log
 *.pid
