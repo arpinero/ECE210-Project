@@ -1,0 +1,417 @@
+\documentclass[10.5pt, a4paper]{article}
+
+\usepackage[a4paper, top=1.8cm, bottom=1.8cm, left=1.9cm, right=1.9cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\babelfont{sf}{Noto Sans}
+\babelfont{tt}{Noto Sans Mono}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage[compact]{titlesec}
+\usepackage{hyperref}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{teal}{HTML}{006D77}
+\definecolor{amber}{HTML}{C85A17}
+\definecolor{slate}{HTML}{4A5568}
+\definecolor{lightbg}{HTML}{F4F7FA}
+\definecolor{bordercol}{HTML}{CBD5E1}
+\definecolor{tealbg}{HTML}{EDF7F8}
+\definecolor{amberbg}{HTML}{FDF4EE}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=navy,
+    citecolor=teal,
+    urlcolor=teal
+}
+
+\captionsetup{
+    font=small,
+    labelfont={bf,color=navy},
+    skip=4pt
+}
+
+% ---- Spacing tightened to fit the 3-page body limit ----
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=1pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=1pt, topsep=2pt}
+\titleformat*{\section}{\large\bfseries}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{2pt}%
+  \setlength{\belowdisplayshortskip}{2pt}%
+}
+% Lets long \texttt{} class names wrap instead of running into the margin
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+% =============================================================================
+% COVER PAGE (Excluded from the 3-page proposal body limit)
+% =============================================================================
+\thispagestyle{empty}
+
+\begin{center}
+    {\color{navy}\rule{\textwidth}{2pt}}\\[0.3cm]
+    {\large\textbf{\textcolor{teal}{UNIVERSITY OF CALIFORNIA, SANTA CRUZ}}}\\[0.15cm]
+    {\normalsize\textcolor{slate}{Department of Electrical and Computer Engineering $\cdot$ ECE 210: Brain-Inspired Machine Learning}}\\[0.25cm]
+    {\color{navy}\rule{\textwidth}{0.8pt}}
+
+    \vspace{0.4cm}
+    {\LARGE\textbf{\textcolor{navy}{Scaling Parallel Spiking Language Models on WikiText-2:}}}\\[0.3cm]
+    {\Large\textbf{\textcolor{navy}{Benchmarking and Higher-Order Extensions of StateLeaky}}}
+
+    \vspace{0.5cm}
+    \fcolorbox{bordercol}{lightbg}{%
+        \begin{minipage}{0.92\textwidth}
+            \vspace{0.25cm}
+            \centering
+            \textbf{\textcolor{navy}{Group Research Proposal: Tiny WikiText-2 Language Model}}\\[0.2cm]
+            \small
+            \begin{tabular}{>{\bfseries\color{navy}}l l l}
+                \toprule
+                Author Name & Course Section & Role \& Focus Area \\
+                \midrule
+                Glenn Grant Richards & ECE 210 SVE & Complex-Valued Oscillatory Dynamics \& Core Backbone \\
+                Aidan Pinero & ECE 210 SVE & Second-Order Cascaded Filtering \& Dual-State Readout \\
+                Jose Antonio Alvarez & ECE 210 SVE & Scaling Law Benchmarks, Sparsity Metrics \& Baselines \\
+                \bottomrule
+            \end{tabular}\\[0.25cm]
+            {\footnotesize\textcolor{slate}{\textbf{Submission Date:} Friday, October 30, 2026 \quad$\vert$\quad \textbf{Final Paper Due:} Friday, December 4, 2026}}
+            \vspace{0.2cm}
+        \end{minipage}%
+    }
+\end{center}
+
+\vspace{0.4cm}
+
+\fcolorbox{navy}{white}{%
+    \begin{minipage}{0.96\textwidth}
+        \vspace{0.25cm}
+        \hspace{0.2cm}\begin{minipage}{0.95\textwidth}
+            {\large\textbf{\textcolor{navy}{Executive Summary \& Abstract}}}\\[0.15cm]
+            \small
+            Spiking Neural Networks (SNNs) offer event-driven energy efficiency via sparse synaptic accumulations, yet scaling SNNs to natural language modeling has historically been impeded by the $\mathcal{O}(T)$ wall-clock cost of sequential Backpropagation Through Time (BPTT) and the information loss of binary activations. Recently, Smith et al.\ (2026) introduced \texttt{StateLeaky} in \texttt{snnTorch}, linearizing reset-free Leaky Integrate-and-Fire (LIF) dynamics into a parallel 1D convolution over sequence length $T$.
+
+            In this project, we train a spiking language model on \textbf{WikiText-2} in \texttt{snnTorch} using \texttt{StateLeaky} as the sequence-mixing backbone, comparing it directly against parameter-matched \textbf{Transformer} and \textbf{GRU} baselines on validation and test perplexity (PPL). Beyond core benchmarking, we investigate two research dimensions:
+            \begin{enumerate}
+                \item \textbf{Neural Scaling \& Energy Efficiency Frontier:} We systematically scale model capacity (depth $L$ and width $C$) and context length $T \in \{128, 256, 512, 1024, 2048\}$ to evaluate whether the perplexity gap between spiking models and dense baselines narrows with scale, while reporting global \textbf{spike sparsity} as a hardware-agnostic proxy for neuromorphic energy efficiency.
+                \item \textbf{Novel State-Space Spiking Neuron Extensions:} To overcome the monotonic memory decay of first-order real exponential filters ($h_k = \beta^k$), we formulate and test two parallelizable extensions: (i) \textbf{\texttt{ComplexStateLeaky}}, which introduces complex eigenvalues ($\lambda_c = \beta_c e^{i\omega_c}$) for oscillatory decay that revives historical context across long horizons, and (ii) \textbf{\texttt{SecondOrderStateLeaky}}, which cascades two linear leaky updates into a second-order low-pass filter with finite rise time and concatenates dual hidden states $[u_t; \tilde{v}_t]$.
+            \end{enumerate}
+        \end{minipage}
+        \vspace{0.25cm}
+    \end{minipage}%
+}
+
+\vspace{0.3cm}
+
+\begin{center}
+\small
+\captionof*{table}{Summary of Project Pillars and Planned Deliverables}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{navy}}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.2cm}}
+\toprule
+Project Pillar & Technical Objective & Primary Deliverable / Metric \\
+\midrule
+Core Benchmarking & Train \texttt{StateLeaky} LM on WikiText-2 vs.\ parameter-matched Transformer \& GRU baselines. & Validation/Test Perplexity (PPL) \& Spike Sparsity ($S = 1 - r$). \\
+Scaling Law Analysis & Sweep model sizes ($1.5\text{M}$--$12\text{M}$ params) and context lengths ($T = 128$ to $2048$). & Scaling slope curves ($\Delta \text{PPL} / \Delta N$) \& wall-clock throughput. \\
+Extension 1: Oscillatory & Implement complex transition $\lambda_c = \beta_c e^{i\omega_c}$ via damped-cosine convolution kernel. & Long-context perplexity retention at $T \ge 1024$. \\
+Extension 2: 2nd-Order & Cascade two \texttt{StateLeaky} filters ($h_\alpha * h_\beta$) with delayed peak \& concatenated states. & Ablation of single-state vs.\ concatenated dual-state $[u_t; \tilde{v}_t]$. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\vfill
+{\centering\footnotesize\textcolor{slate}{Page 0 (Cover Page; Main 3-Page Proposal Follows on Pages 1--3)}\par}
+
+\clearpage
+\setcounter{page}{1}
+
+% =============================================================================
+% BODY (PAGES 1--3): content flows continuously, no forced page breaks
+% =============================================================================
+
+\section*{\textcolor{navy}{I. Introduction, Motivation, and Project Aims}}
+
+Spiking Neural Networks (SNNs) draw inspiration from biological neurodynamics to replace dense, continuous matrix-vector multiplications with sparse, event-driven synaptic accumulations \cite{maass1997, eshraghian2023}. On neuromorphic accelerators, computation occurs only when a spike is emitted, reducing dynamic memory access and arithmetic energy. However, the rapid scaling of Large Language Models (LLMs) based on the Transformer architecture \cite{vaswani2017} has significantly widened the performance gap between SNNs and conventional deep learning. Historically, applying SNNs to autoregressive language modeling has been hindered by two fundamental bottlenecks: (1) binary spike activations ($s_t \in \{0,1\}$) impose a lossy compression on hidden representations, and (2) standard Leaky Integrate-and-Fire (LIF) neurons require sequential, step-by-step unrolling in time via Backpropagation Through Time (BPTT) \cite{eshraghian2023, neftci2019}. As sequence length $T$ increases into the thousands, sequential rollout causes training wall-clock runtime and activation memory to scale linearly as $\mathcal{O}(T)$.
+
+Recently, Smith et al.\ (2026) bridged the divide between SNNs and State Space Models (SSMs) by introducing \texttt{StateLeaky} into \texttt{snnTorch} \cite{smith2026}. By removing the nonlinear post-spike reset term during training, \texttt{StateLeaky} converts the LIF membrane update into a strictly linear time-invariant (LTI) recurrence that can be evaluated in parallel across the entire sequence via grouped 1D convolutions, achieving up to $1000\times$ runtime speedups at long sequences while retaining iterative spiking dynamics at inference. While Smith et al.\ validated \texttt{StateLeaky} on the synthetic \textit{TinyStories} corpus \cite{eldan2023}, two crucial scientific questions motivate our work:
+\begin{enumerate}
+    \item \textbf{How does \texttt{StateLeaky} scale on complex, real-world natural language relative to standard non-spiking sequence architectures?} \textit{TinyStories} uses simplified syntax and restricted vocabulary. Benchmarking \texttt{StateLeaky} on encyclopedic text (\textbf{WikiText-2} \cite{merity2017}) against strictly parameter-matched \textbf{Transformers} and \textbf{Gated Recurrent Units (GRUs)} across model scales and context lengths is vital to determine whether the gap between spiking and dense models narrows with scale.
+    \item \textbf{Can we enrich the temporal dynamics of \texttt{StateLeaky} beyond first-order real exponential decay without sacrificing convolutional parallelism?} In standard \texttt{StateLeaky}, the impulse response $h_k = \beta^k$ ($\beta \in (0,1)$) decays monotonically. Once a sub-threshold membrane trace decays toward zero, distant token information is permanently lost.
+\end{enumerate}
+
+\textbf{Project Aims:} We will train and evaluate a \texttt{StateLeaky} spiking language model on \textbf{WikiText-2} in \texttt{snnTorch}, comparing validation and test perplexity against parameter-matched Transformer and GRU baselines while reporting spike sparsity as an energy efficiency proxy. Furthermore, we will design and evaluate two novel, low-cost architectural extensions: (1) \textbf{\texttt{ComplexStateLeaky}}, incorporating complex-valued oscillatory updates ($\lambda_c = \beta_c e^{i\omega_c}$) to revive faded context across long horizons, and (2) \textbf{\texttt{SecondOrderStateLeaky}}, applying the leaky update twice in cascade to realize a second-order low-pass filter with finite rise time and concatenated dual hidden states.
+
+\section*{\textcolor{navy}{II. Literature Review and Advancement Over Prior Art}}
+
+\textbf{A. Parallel Training of SNNs and State Space Models:}
+Overcoming the $\mathcal{O}(T)$ sequential bottleneck in recurrent architectures catalyzed the development of Structured State Space Models (S4) \cite{gu2022}, Linear Recurrent Units (LRUs) \cite{orvieto2023}, and selective SSMs such as Mamba \cite{gu2024}. These models parameterize temporal updates as linear recurrences $x_t = Ax_{t-1} + Bu_t$, enabling parallel training via Fast Fourier Transforms (FFTs) or associative prefix scans. Translating these lessons to neuromorphic computing, Fang et al.\ \cite{fang2024} and Li et al.\ \cite{li2024} proposed Parallel Spiking Neurons (PSN) using dense $\mathcal{O}(T^2)$ transition matrices, while Bal and Sengupta \cite{bal2025} explored probabilistic spiking SSMs. Most directly relevant to our project, Smith et al.\ \cite{smith2026} established a taxonomy of spiking SSMs in \texttt{snnTorch}: Generation-1 models (\texttt{StateLeaky}) use diagonal time-invariant decay evaluated via grouped 1D convolution, whereas Generation-2 models (\texttt{AssociativeLeaky}) employ outer-product matrix states evaluated via prefix scans. Crucially, Smith et al.\ showed in Fig.\ 4(c) of \cite{smith2026} that learning independent per-channel decays $\beta_c$ substantially outperforms a shared scalar decay, demonstrating that richer transition diversity directly lowers language modeling perplexity.
+
+\textbf{B. Complex Eigenvalues and Higher-Order Synaptic Filtering:}
+Theoretical analyses of linear RNNs and diagonal SSMs prove that restricting state transitions to real eigenvalues ($\lambda \in \mathbb{R}$) severely limits memory capacity compared to complex-valued diagonal transitions ($\lambda = \beta e^{i\omega} \in \mathbb{C}$) \cite{gu2022, orvieto2023}. Complex eigenvalues provide orthogonal oscillatory basis functions that preserve phase information over long sequences. From a neurobiological perspective, real cortical neurons exhibit sub-threshold membrane resonance (e.g., Izhikevich resonator dynamics) and second-order synaptic kinetics, where neurotransmitter binding introduces a finite synaptic rise time $\tau_{\text{syn}}$ prior to somatic decay $\tau_{\text{mem}}$ \cite{gerstner2014}.
+
+\textbf{C. How Our Work Advances the Prior Art:}
+Our proposal extends Smith et al.\ \cite{smith2026} along three specific axes: (1) moving from synthetic stories to \textbf{WikiText-2} and establishing rigorous scaling curves against parameter-matched \textbf{Transformers} and \textbf{GRUs}; (2) introducing \textbf{\texttt{ComplexStateLeaky}} into \texttt{snnTorch} to bring oscillatory memory resurgence into Generation-1 convolutional SNNs; and (3) formulating \textbf{\texttt{SecondOrderStateLeaky}} with dual-state concatenation, capturing delayed impulse peaks and multi-timescale context without the $\mathcal{O}(d \times n)$ matrix-state overhead of Generation-2 associative scans.
+
+\section*{\textcolor{navy}{III. Proposed Methodology and Mathematical Formulation}}
+
+\textbf{A. Baseline Spiking Backbone (\texttt{StateLeaky}):}
+Consider a discrete-time LIF layer with $C$ channels receiving synaptic input current $I_t = W X_t \in \mathbb{R}^C$ at timestep $t \in \{1, \dots, T\}$. Standard LIF dynamics evolve membrane potential $v_t \in \mathbb{R}^C$ according to:
+\begin{equation}
+    v_t = \beta \odot v_{t-1} + I_t - s_{t-1}\theta, \qquad s_t = H(v_t - \theta)
+\end{equation}
+where $\beta \in (0,1)^C$ is a learned per-channel decay vector, $\theta > 0$ is the firing threshold, and $H(\cdot)$ is the Heaviside step function. Because the reset term $s_{t-1}\theta$ couples the threshold nonlinearity back into the state recurrence, Eq.\ (1) cannot be parallelized across time. Following Smith et al.\ \cite{smith2026}, \texttt{StateLeaky} removes the reset during training ($s_{t-1}\theta = 0$), yielding a reset-free linear recurrence $\tilde{v}_t = \beta \odot \tilde{v}_{t-1} + I_t$. Unrolling over $T$ steps expresses $\tilde{v}$ as a causal grouped 1D convolution with per-channel exponential kernel $h^{(c)} \in \mathbb{R}^{1 \times 1 \times T}$:
+\begin{equation}
+    h^{(c)} = \left[1,\, \beta_c,\, \beta_c^2,\, \dots,\, \beta_c^{T-1}\right], \qquad \tilde{v} = \text{Conv1d}_{\text{groups}=C}(I, h), \qquad s_t = H(\tilde{v}_t - \theta)
+\end{equation}
+During backpropagation, surrogate gradients (specifically the fast-sigmoid derivative $\frac{\partial s_t}{\partial \tilde{v}_t} = (1 + k|\tilde{v}_t - \theta|)^{-2}$) enable end-to-end optimization through the spike threshold while gradients propagate in parallel through the 1D convolution.
+
+\begin{figure}[!htbp]
+\centering
+\fcolorbox{bordercol}{lightbg}{%
+\begin{minipage}{0.97\textwidth}
+\vspace{0.08cm}
+\begin{minipage}[t]{0.35\textwidth}
+    \centering
+    {\footnotesize\textbf{\textcolor{navy}{(a) Spiking SSM Block Architecture}}}\\[0.15cm]
+    \footnotesize
+    \fcolorbox{navy}{white}{\parbox{0.82\textwidth}{\centering \textbf{Block Input} $X \in \mathbb{R}^{T \times B \times C}$}}\\[-2pt]
+    $\downarrow$\\[-2pt]
+    \fcolorbox{slate}{white}{\parbox{0.82\textwidth}{\centering LayerNorm}}\\[-2pt]
+    $\downarrow$\\[-2pt]
+    \fcolorbox{teal}{tealbg}{\parbox{0.82\textwidth}{\centering \textbf{Sequence Mixer (Conv1d)}\\{\scriptsize \texttt{StateLeaky} $\vert$ \texttt{Complex} $\vert$ \texttt{2ndOrder}}}}\\[-2pt]
+    $\downarrow$\\[-2pt]
+    \fcolorbox{amber}{amberbg}{\parbox{0.82\textwidth}{\centering \textbf{Spike Threshold}\\{\scriptsize $s_t = H(\tilde{v}_t - \theta)$ + Surrogate Grad}}}\\[-2pt]
+    $\downarrow$\\[-2pt]
+    \fcolorbox{slate}{white}{\parbox{0.82\textwidth}{\centering Channel Mixer (\texttt{nn.Linear}) + ReLU}}\\[-2pt]
+    $\downarrow$\\[-2pt]
+    \fcolorbox{navy}{white}{\parbox{0.82\textwidth}{\centering $\oplus$ Residual $\rightarrow$ \textbf{Block Output}}}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.62\textwidth}
+    \centering
+    {\footnotesize\textbf{\textcolor{navy}{(b) Discrete Impulse Response Kernels $h_k$ Across Timesteps $k$}}}\\[0.1cm]
+    \setlength{\unitlength}{0.78pt}
+    \begin{picture}(290,130)(-20,-35)
+        % Axes
+        \put(0,-30){\vector(0,1){118}}
+        \put(-5,0){\vector(1,0){260}}
+        \put(-18,75){\scriptsize $1.0$}
+        \put(-18,38){\scriptsize $0.5$}
+        \put(-18,-3){\scriptsize $0.0$}
+        \put(-22,-25){\scriptsize $-0.3$}
+        \put(242,-12){\scriptsize Timestep $k$}
+        \put(4,80){\scriptsize Amplitude $h_k$}
+
+        % Legend box
+        \put(158,88){\textcolor{navy}{\circle*{4}}} \put(165,85){\scriptsize \textcolor{navy}{Baseline: $h_k = \beta^k$}}
+        \put(158,76){\textcolor{amber}{\circle*{4}}} \put(165,73){\scriptsize \textcolor{amber}{2nd-Order: $(k+1)\beta^k$}}
+        \put(158,64){\textcolor{teal}{\circle*{4}}} \put(165,61){\scriptsize \textcolor{teal}{Complex: $\beta^k \cos(\omega k)$}}
+
+        % Curve 1: Baseline StateLeaky (navy) h_k = 0.82^k (scaled by 75)
+        \put(10,75){\textcolor{navy}{\circle*{4}}} \put(10,0){\textcolor{navy}{\line(0,1){75}}}
+        \put(32,61){\textcolor{navy}{\circle*{4}}} \put(32,0){\textcolor{navy}{\line(0,1){61}}}
+        \put(54,50){\textcolor{navy}{\circle*{4}}} \put(54,0){\textcolor{navy}{\line(0,1){50}}}
+        \put(76,41){\textcolor{navy}{\circle*{4}}} \put(76,0){\textcolor{navy}{\line(0,1){41}}}
+        \put(98,34){\textcolor{navy}{\circle*{4}}} \put(98,0){\textcolor{navy}{\line(0,1){34}}}
+        \put(120,28){\textcolor{navy}{\circle*{4}}} \put(120,0){\textcolor{navy}{\line(0,1){28}}}
+        \put(142,23){\textcolor{navy}{\circle*{4}}} \put(142,0){\textcolor{navy}{\line(0,1){23}}}
+        \put(164,18){\textcolor{navy}{\circle*{4}}} \put(164,0){\textcolor{navy}{\line(0,1){18}}}
+        \put(186,15){\textcolor{navy}{\circle*{4}}} \put(186,0){\textcolor{navy}{\line(0,1){15}}}
+        \put(208,12){\textcolor{navy}{\circle*{4}}} \put(208,0){\textcolor{navy}{\line(0,1){12}}}
+        \put(230,10){\textcolor{navy}{\circle*{4}}} \put(230,0){\textcolor{navy}{\line(0,1){10}}}
+
+        % Curve 2: 2nd-Order Cascaded (amber) normalized delayed peak at k=2..3
+        \put(14,35){\textcolor{amber}{\circle*{4}}}
+        \put(36,56){\textcolor{amber}{\circle*{4}}}
+        \put(58,68){\textcolor{amber}{\circle*{4}}}
+        \put(80,69){\textcolor{amber}{\circle*{4}}}
+        \put(102,64){\textcolor{amber}{\circle*{4}}}
+        \put(124,56){\textcolor{amber}{\circle*{4}}}
+        \put(146,47){\textcolor{amber}{\circle*{4}}}
+        \put(168,39){\textcolor{amber}{\circle*{4}}}
+        \put(190,31){\textcolor{amber}{\circle*{4}}}
+        \put(212,25){\textcolor{amber}{\circle*{4}}}
+        \put(234,19){\textcolor{amber}{\circle*{4}}}
+
+        % Curve 3: ComplexStateLeaky (teal) damped cosine oscillation
+        \put(18,75){\textcolor{teal}{\circle*{4}}}
+        \put(40,32){\textcolor{teal}{\circle*{4}}}
+        \put(62,-22){\textcolor{teal}{\circle*{4}}} \put(62,0){\textcolor{teal}{\line(0,-1){22}}}
+        \put(84,-30){\textcolor{teal}{\circle*{4}}} \put(84,0){\textcolor{teal}{\line(0,-1){30}}}
+        \put(106,-8){\textcolor{teal}{\circle*{4}}} \put(106,0){\textcolor{teal}{\line(0,-1){8}}}
+        \put(128,24){\textcolor{teal}{\circle*{4}}} \put(128,0){\textcolor{teal}{\line(0,1){24}}}
+        \put(150,31){\textcolor{teal}{\circle*{4}}} \put(150,0){\textcolor{teal}{\line(0,1){31}}}
+        \put(172,11){\textcolor{teal}{\circle*{4}}} \put(172,0){\textcolor{teal}{\line(0,1){11}}}
+        \put(194,-14){\textcolor{teal}{\circle*{4}}} \put(194,0){\textcolor{teal}{\line(0,-1){14}}}
+        \put(216,-18){\textcolor{teal}{\circle*{4}}} \put(216,0){\textcolor{teal}{\line(0,-1){18}}}
+        \put(238,14){\textcolor{teal}{\circle*{4}}} \put(238,0){\textcolor{teal}{\line(0,1){14}}}
+    \end{picture}\\[0.1cm]
+    {\footnotesize\textbf{\textcolor{navy}{(c) Second-Order Cascaded Filter with Dual-State Concatenation}}}\\[0.08cm]
+    \scriptsize
+    \fcolorbox{bordercol}{white}{$I_t = W X_t$} $\xrightarrow{\text{Conv } h_\alpha}$
+    \fcolorbox{teal}{tealbg}{State 1: $u_t$} $\xrightarrow{\text{Conv } h_\beta}$
+    \fcolorbox{amber}{amberbg}{State 2: $\tilde{v}_t$} $\implies$
+    \fcolorbox{navy}{white}{\textbf{Concat} $[s_t^{(u)}; s_t^{(v)}] \in \{0,1\}^{2C}$} $\xrightarrow{W_{\text{mix}}}$ Out
+\end{minipage}
+\vspace{0.06cm}
+\end{minipage}%
+}
+\caption{(a) Spiking SSM language block architecture incorporating residual connections. (b) Comparison of discrete-time convolutional kernels $h_k$: monotonic decay in baseline \texttt{StateLeaky} (navy), finite rise time to a delayed impulse peak in \texttt{SecondOrderStateLeaky} (amber), and oscillatory phase resurgence in \texttt{ComplexStateLeaky} (teal). (c) Signal flow of our cascaded second-order filter with dual-state spike concatenation.}
+\label{fig:arch}
+\end{figure}
+
+\textbf{B. Extension 1: Complex-Valued Oscillatory \texttt{StateLeaky} (\texttt{ComplexStateLeaky}):}
+To prevent sub-threshold tokens from permanently vanishing under real exponential decay, we generalize the state transition of channel $c$ into the complex plane:
+\begin{equation}
+    \lambda_c = \beta_c e^{i\omega_c} = \beta_c(\cos\omega_c + i\sin\omega_c), \qquad z_t = \lambda \odot z_{t-1} + I_t \in \mathbb{C}^C
+\end{equation}
+where $\beta_c = \sigma(\hat{\beta}_c) \in (0,1)$ is the learned envelope decay and $\omega_c \in [-\pi, \pi]$ is a learned per-channel angular frequency. Because the synaptic input current $I_t \in \mathbb{R}^C$ is strictly real and the recurrence is linear, taking the real projection $\tilde{v}_t = \text{Re}(z_t)$ yields a closed-form real impulse response kernel:
+\begin{equation}
+    h_k^{(c, \text{complex})} = \text{Re}(\lambda_c^k) = \beta_c^k \cos(\omega_c k), \qquad \tilde{v} = \text{Conv1d}_{\text{groups}=C}\!\left(I,\, h^{(\text{complex})}\right)
+\end{equation}
+\textit{Physical Intuition (``Bringing Information Back from the Dead''):} As shown by the teal curve in Fig.\ \ref{fig:arch}(b), when an input token arrives at $t_0$, its energy rotates between the real membrane potential $\text{Re}(z_t)$ and the hidden imaginary reservoir $\text{Im}(z_t)$. Even after $\tilde{v}_t$ drops below threshold $\theta$ (or goes negative, modeling post-spike hyperpolarization/refractoriness), the imaginary state preserves the token's phase. At periodic intervals $k \approx 2\pi m / \omega_c$, the trajectory rotates back into the positive real half-plane, constructively interfering with subsequent inputs to trigger delayed spikes. Crucially, Eq.\ (4) executes as a single real grouped 1D convolution, adding only $C$ frequency parameters per layer and zero sequential runtime overhead.
+
+\textbf{C. Extension 2: Second-Order Cascaded \texttt{StateLeaky} (\texttt{SecondOrderStateLeaky}):}
+Inspired by biological synapses where presynaptic spikes first charge a synaptic current trace $u_t$ before integrating into somatic voltage $\tilde{v}_t$ \cite{gerstner2014}, we apply the linear leaky recurrence twice in cascade:
+\begin{equation}
+    u_t = \alpha \odot u_{t-1} + I_t, \qquad \tilde{v}_t = \beta \odot \tilde{v}_{t-1} + u_t
+\end{equation}
+where $\alpha, \beta \in (0,1)^C$ are distinct learned per-channel time constants. By associative properties of LTI convolution, cascading two first-order leaky filters is equivalent to convolving $I_t$ with a unified second-order low-pass kernel $h^{(2)} = h_\alpha * h_\beta$:
+\begin{equation}
+    h_k^{(c, 2)} = \sum_{m=0}^{k} \alpha_c^m \beta_c^{k-m} = \begin{cases} \dfrac{\alpha_c^{k+1} - \beta_c^{k+1}}{\alpha_c - \beta_c} & \text{if } \alpha_c \neq \beta_c \\[6pt] (k+1)\beta_c^k & \text{if } \alpha_c = \beta_c \end{cases}, \qquad k_{\text{peak}} \approx \frac{\ln(\ln\beta_c / \ln\alpha_c)}{\ln(\alpha_c / \beta_c)}
+\end{equation}
+\textit{Finite Rise Time \& Dual-State Concatenation:} Unlike first-order \texttt{StateLeaky} whose impulse response is strictly maximum at $k=0$, $h_k^{(c,2)}$ exhibits a \textbf{finite rise time} that peaks at a learned delay $k_{\text{peak}} > 0$ (amber curve in Fig.\ \ref{fig:arch}(b)), acting as a tunable delay-line filter. Furthermore, as depicted in Fig.\ \ref{fig:arch}(c), we will investigate two readout mechanisms: (i) applying the second filter after intermediate spiking ($u_t \to s_t^{(u)} \to \tilde{v}_t$), and (ii) \textbf{dual-state concatenation}, where both hidden states are thresholded in parallel ($s_t^{(u)} = H(u_t - \theta_u)$ and $s_t^{(v)} = H(\tilde{v}_t - \theta_v)$) and concatenated into $[s_t^{(u)}; s_t^{(v)}] \in \{0,1\}^{2C}$ before the linear channel mixer $W_{\text{mix}} \in \mathbb{R}^{C \times 2C}$. Concatenating both states equips each layer with simultaneous fast ($u_t$) and slow-peaking ($\tilde{v}_t$) temporal receptive fields for long-context modeling.
+
+\section*{\textcolor{navy}{IV. Experimental Design, Dataset, and Evaluation Metrics}}
+
+\textbf{A. Dataset (WikiText-2) \& Parameter-Matched Baselines:}
+We will train and evaluate all models on \textbf{WikiText-2} \cite{merity2017} ($2.08\text{M}$ training, $217\text{k}$ validation, and $245\text{k}$ test tokens from verified Wikipedia articles) using Byte-Pair Encoding (BPE) tokenization. We compare five architectures matched within $\pm 1.5\%$ total trainable parameters using identical Pre-LayerNorm residual scaffolds and AdamW optimization ($\text{lr} = 10^{-3}$, cosine decay):
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Comparison of Proposed Architectures and Two-Dimensional Scaling Benchmark Matrix on WikiText-2}
+\label{tab:matrix}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{navy}}l l l >{\raggedright\arraybackslash}X}
+\toprule
+Model Architecture & Time Complexity & Kernel / State Form & Experimental Sweep Configurations \\
+\midrule
+Transformer Baseline & $\mathcal{O}(T^2 C)$ Parallel & Causal Self-Attention & \textbf{1.\ Model Scale Sweep} (at fixed $T = 512$): \\
+GRU Baseline & $\mathcal{O}(T C^2)$ Sequential & Gated Hidden State $h_t$ & $\cdot$ \textit{Tiny:} $L=4, C=128$ ($\approx 1.5\text{M}$ backbone params) \\
+\texttt{StateLeaky} (Gen-1) & $\mathcal{O}(T C)$ Parallel Conv & $h_k = \beta_c^k$ (1st-Order Real) & $\cdot$ \textit{Small:} $L=6, C=256$ ($\approx 5.0\text{M}$ backbone params) \\
+\texttt{ComplexStateLeaky} & $\mathcal{O}(T C)$ Parallel Conv & $h_k = \beta_c^k \cos(\omega_c k)$ (Oscillatory) & $\cdot$ \textit{Medium:} $L=8, C=384$ ($\approx 12.0\text{M}$ backbone params) \\
+\texttt{SecondOrderStateLeaky} & $\mathcal{O}(T C)$ Parallel Conv & $h_k = (h_\alpha * h_\beta)_k$, Concat $[u_t; \tilde{v}_t]$ & \textbf{2.\ Context Sweep} (\textit{Small}): $T \in \{128, 256, 512, 1024, 2048\}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textit{Training Protocol \& Comparability:} All models train from scratch on an identical token budget with early stopping on validation PPL, and we log each run's wall-clock cost so that compute-matched, not only parameter-matched, comparisons can be drawn \cite{hoffmann2022}. Each \textit{Small} configuration uses three seeds (mean $\pm$ std). Since PPL is tokenizer-dependent, all five models share one BPE tokenizer and we report token-level PPL. The only published spiking LM result on WikiText-2 is SpikeGPT \cite{zhu2024}, at $216$M parameters with pre-training, and other spiking SSMs target Long Range Arena or WikiText-103 \cite{shen2025, bal2025}, leaving the from-scratch $\le 12$M regime unmapped.
+
+\textbf{B. Quantitative Evaluation Metrics:}
+To rigorously evaluate language modeling quality, scaling laws, and hardware efficiency, we report three primary metrics across all sweeps in Table \ref{tab:matrix}:
+\begin{enumerate}
+    \item \textbf{Validation \& Test Perplexity ($\text{PPL} \downarrow$):} Autoregressive token prediction accuracy over context length $T$, $\text{PPL} = \exp(-\tfrac{1}{T}\sum_{t=1}^{T} \log P_\Theta(x_t \mid x_{<t}))$.
+    \item \textbf{Spike Sparsity ($S \uparrow$), Firing Rate ($r \downarrow$), and Estimated Energy per Token ($E \downarrow$):} The firing rate over all layers $L$, channels $C$, and timesteps $T$ is $r = (L C T)^{-1} \sum_{l,c,t} s_{t,c}^{(l)}$, with sparsity $S = 1 - r$. Since sparsity alone ignores the dense parts of a spiking LM (embeddings, LayerNorm, channel mixer), we additionally report energy by operation counting, as in SpikeGPT \cite{zhu2024} and the Spike-driven Transformer \cite{yao2023}: operations downstream of a spiking layer are accumulates ($N_{\text{AC}} = r \cdot \text{fan-in} \cdot T$) and all others multiply-accumulates, giving $E = E_{\text{AC}} N_{\text{AC}} + E_{\text{MAC}} N_{\text{MAC}}$ with $E_{\text{AC}} \approx 0.9$ pJ and $E_{\text{MAC}} \approx 4.6$ pJ in 45\,nm CMOS \cite{horowitz2014}. Computing $E$ for every model, all-MAC baselines included, yields an energy--perplexity Pareto frontier; this first-order estimate neglects memory traffic and state-update overhead.
+    \item \textbf{Scaling Slope \& Systems Profile:} Log-PPL vs.\ parameter count $N$ and sequence length $T$, alongside synchronized GPU step time (ms) and peak activation memory (MB) using batch-wise gradient accumulation chunking \cite{smith2026}.
+\end{enumerate}
+
+\section*{\textcolor{navy}{V. Project Timeline and Milestones}}
+During \textbf{Weeks 1--2 (Oct 30 -- Nov 13)}, we will implement the WikiText-2 data pipeline and the parameter-matched Transformer, GRU, and baseline \texttt{StateLeaky} models, calibrate the compute budget with a \textit{Tiny} smoke test, and build custom \texttt{ComplexStateLeaky} and \texttt{SecondOrderStateLeaky} kernels in \texttt{snnTorch}. During \textbf{Weeks 3--4 (Nov 14 -- Nov 27)}, we will execute the Model Scale Sweep ($L, C$) and Context Length Sweep ($T \le 2048$) with three seeds for the \textit{Small} configuration, run dual-state and frequency-initialization ablations, and log perplexity, firing rate $r$, operation counts for $E$, and GPU runtime/memory. In \textbf{Week 5 (Nov 28 -- Dec 4)}, we will deliver the final presentation (Dec 1/3) and submit the IEEE two-column final paper (Dec 4).
+
+
+
+% =============================================================================
+% REFERENCES & MANDATORY CONTRIBUTION STATEMENT (Excluded from 3-page limit)
+% =============================================================================
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt}
+
+\bibitem{maass1997}
+W. Maass, ``Networks of spiking neurons: The third generation of neural network models,'' \textit{Neural Networks}, vol. 10, no. 9, pp. 1659--1671, 1997.
+
+\bibitem{eshraghian2023}
+J. K. Eshraghian, M. Ward, E. Neftci, X. Wang, G. Lenz, G. Dwivedi, M. Bennamoun, D. S. Jeong, and W. D. Lu, ``Training spiking neural networks using lessons from deep learning,'' \textit{Proceedings of the IEEE}, vol. 111, no. 9, pp. 1016--1054, 2023.
+
+\bibitem{vaswani2017}
+A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, and I. Polosukhin, ``Attention is all you need,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 30, 2017.
+
+\bibitem{neftci2019}
+E. O. Neftci, H. Mostafa, and F. Zenke, ``Surrogate gradient learning in spiking neural networks: Bringing the power of gradient-based optimization to spiking neural networks,'' \textit{IEEE Signal Processing Magazine}, vol. 36, no. 6, pp. 51--63, 2019.
+
+\bibitem{smith2026}
+A. Smith, T. Kergan, A. Kembay, K. Gholami, V. Harkins, B. Nguyen, R. Lin, R. Zhu, and J. K. Eshraghian, ``Training spiking neural networks using lessons from state space models,'' in \textit{2026 International Joint Conference on Neural Networks (IJCNN)}, IEEE, 2026, doi: 10.1109/IJCNN69854.2026.11728631.
+
+\bibitem{eldan2023}
+R. Eldan and Y. Li, ``TinyStories: How small can language models be and still speak coherent English?,'' \textit{arXiv preprint arXiv:2305.07759}, 2023.
+
+\bibitem{merity2017}
+S. Merity, C. Xiong, J. Bradbury, and R. Socher, ``Pointer sentinel mixture models,'' in \textit{International Conference on Learning Representations (ICLR)}, 2017.
+
+\bibitem{gu2022}
+A. Gu, K. Goel, and C. R\'e, ``Efficiently modeling long sequences with structured state spaces,'' in \textit{International Conference on Learning Representations (ICLR)}, 2022.
+
+\bibitem{orvieto2023}
+A. Orvieto, S. L. Smith, A. Gu, A. Fernando, C. Gulcehre, R. Pascanu, and S. De, ``Resurrecting recurrent neural networks for long sequences,'' in \textit{International Conference on Machine Learning (ICML)}, 2023.
+
+\bibitem{gu2024}
+A. Gu and T. Dao, ``Mamba: Linear-time sequence modeling with selective state spaces,'' \textit{arXiv preprint arXiv:2312.00752}, 2024.
+
+\bibitem{fang2024}
+W. Fang, Z. Yu, Z. Zhou, D. Chen, Y. Chen, Z. Ma, T. Masquelier, and Y. Tian, ``Parallel spiking neurons with high efficiency and ability to learn long-term dependencies,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, 2024.
+
+\bibitem{li2024}
+Y. Li, Y. Sun, X. He, Y. Dong, D. Zhao, and Y. Zeng, ``Parallel spiking unit for efficient training of spiking neural networks,'' \textit{arXiv preprint}, 2024.
+
+\bibitem{bal2025}
+M. Bal and A. Sengupta, ``P-SpikeSSM: Harnessing probabilistic spiking state space models for long-range dependency tasks,'' in \textit{International Conference on Learning Representations (ICLR)}, 2025.
+
+\bibitem{gerstner2014}
+W. Gerstner, W. M. Kistler, R. Naud, and L. Paninski, \textit{Neuronal Dynamics: From Single Neurons to Networks and Models of Cognition}. Cambridge University Press, 2014.
+
+\bibitem{zhu2024}
+R.-J. Zhu, Q. Zhao, G. Li, and J. K. Eshraghian, ``SpikeGPT: Generative pre-trained language model with spiking neural networks,'' \textit{Transactions on Machine Learning Research (TMLR)}, 2024.
+
+\bibitem{horowitz2014}
+M. Horowitz, ``1.1 Computing's energy problem (and what we can do about it),'' in \textit{IEEE International Solid-State Circuits Conference (ISSCC) Digest of Technical Papers}, 2014, pp. 10--14.
+
+\bibitem{yao2023}
+M. Yao, J. Hu, Z. Zhou, L. Yuan, Y. Tian, B. Xu, and G. Li, ``Spike-driven Transformer,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 36, 2023.
+
+\bibitem{shen2025}
+S. Shen, C. Wang, R. Huang, Y. Zhong, Q. Guo, Z. Lu, J. Zhang, and L. Leng, ``SpikingSSMs: Learning long sequences with sparse and parallel spiking state space models,'' in \textit{Proceedings of the AAAI Conference on Artificial Intelligence}, vol. 39, no. 19, pp. 20380--20388, 2025.
+
+\bibitem{hoffmann2022}
+J. Hoffmann, S. Borgeaud, A. Mensch, E. Buchatskaya, T. Cai, E. Rutherford, D. de Las Casas, L. A. Hendricks, J. Welbl, A. Clark, \textit{et al.}, ``Training compute-optimal large language models,'' in \textit{Advances in Neural Information Processing Systems (NeurIPS)}, vol. 35, 2022.
+
+\end{thebibliography}
+
+\vspace{0.8cm}
+{\color{navy}\rule{\textwidth}{1pt}}
+\subsection*{\textcolor{navy}{Appendix: Group Contribution Statement (Canvas Comment Template)}}
+{\footnotesize\textcolor{slate}{\textit{Note: In accordance with ECE 210 guidelines, each group member will also submit an independent Group Contribution Statement as a Canvas submission comment.}}}
+
+\begin{itemize}
+    \item \textbf{Glenn Grant Richards (33.3\%):} Led project ideation on scaling parallel spiking language models; formulated the mathematical derivation and damped-cosine convolution kernel for the Complex-Valued Oscillatory \texttt{StateLeaky} extension (\texttt{ComplexStateLeaky}); authored Section I (Introduction, Motivation, and Project Aims) and Section III-A/B.
+    \item \textbf{Aidan Pinero (33.3\%):} Formulated the Second-Order Cascaded \texttt{StateLeaky} filter derivation (\texttt{SecondOrderStateLeaky}), finite rise-time peak analysis, and dual-state concatenation architecture ($[s_t^{(u)}; s_t^{(v)}]$); synthesized background literature on SSMs and parallel spiking neurons; authored Section II (Literature Review) and Section III-C.
+    \item \textbf{Jose Antonio Alvarez (33.3\%):} Designed the WikiText-2 experimental benchmarking matrix, parameter-matching protocol against Transformer and GRU baselines, and neuromorphic energy/sparsity evaluation metrics; constructed Figure 1 and Table I; authored Section IV (Experimental Design) and Section V (Timeline), and formatted IEEE references.
+\end{itemize}
+
+\end{document}
