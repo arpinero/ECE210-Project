@@ -11,3 +11,8 @@ GPU 1, 3 workers: 201.4s, 238,227 tokens/s
 GPU 1, phase 3: starting 12 runs with 2 workers
 GPU 0, 2 workers: 292.0s, 164,282 tokens/s
 GPU 0, phase 3: starting 12 runs with 4 workers
+GPU 1, 2 workers: 292.3s, 164,106 tokens/s
+GPU 0, 4 workers: 169.8s, 282,466 tokens/s
+2 workers: geometric mean speedup 0.693x vs 3 (0.697x, 0.689x by GPU)
+3 workers: geometric mean speedup 1.000x vs 3 (1.000x, 1.000x by GPU)
+4 workers: geometric mean speedup 1.188x vs 3 (1.199x, 1.176x by GPU)
