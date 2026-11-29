@@ -14,6 +14,7 @@ __pycache__/
 /smoke_results/
 /smoke_figures/
 /preflight_results/
+/concurrency_benchmark/
 /smoke_tables.md
 /tables.md
 

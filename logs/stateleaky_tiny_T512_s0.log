@@ -1,0 +1,15 @@
+[stateleaky_tiny_T512_s0] params=1,907,712 (reference 1,907,456, diff +0.01%) cfg=Cfg(model='stateleaky', vocab=8192, layers=4, width=128, heads=4, ffn=704, seq_len=512, dropout=0.1, so_mode='dual', omega_init='log', theta=1.0, sg_k=25.0)
+[stateleaky_tiny_T512_s0] step 100/1220 loss 6.951 val_ppl 1015.44
+[stateleaky_tiny_T512_s0] step 200/1220 loss 6.178 val_ppl 476.47
+[stateleaky_tiny_T512_s0] step 300/1220 loss 5.839 val_ppl 346.39
+[stateleaky_tiny_T512_s0] step 400/1220 loss 5.631 val_ppl 286.98
+[stateleaky_tiny_T512_s0] step 500/1220 loss 5.450 val_ppl 250.03
+[stateleaky_tiny_T512_s0] step 600/1220 loss 5.369 val_ppl 227.90
+[stateleaky_tiny_T512_s0] step 700/1220 loss 5.230 val_ppl 210.19
+[stateleaky_tiny_T512_s0] step 800/1220 loss 5.171 val_ppl 196.94
+[stateleaky_tiny_T512_s0] step 900/1220 loss 5.150 val_ppl 189.30
+[stateleaky_tiny_T512_s0] step 1000/1220 loss 5.032 val_ppl 183.81
+[stateleaky_tiny_T512_s0] step 1100/1220 loss 5.035 val_ppl 179.84
+[stateleaky_tiny_T512_s0] step 1200/1220 loss 5.042 val_ppl 176.85
+[stateleaky_tiny_T512_s0] step 1220/1220 loss 5.035 val_ppl 176.38
+[stateleaky_tiny_T512_s0] DONE val_ppl 176.38 test_ppl 175.76 sparsity 0.606877700925812 E 8466.6 nJ/token step 11.8 ms

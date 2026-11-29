@@ -1,0 +1,152 @@
+2.10.0+cu130 NVIDIA GB300 2.0
+2.10.0+cu130 NVIDIA GB300 2.0
+1. Parallel convolution versus sequential recurrence (float64)
+  [PASS] stateleaky v_t (max err 1.13e-13, scale 27.2)
+  [PASS] complex v_t (max err 1.12e-13, scale 20.9)
+  [PASS] secondorder v_t (max err 1.24e-12, scale 406.9)
+  [PASS] secondorder u_t (max err 6.22e-15)
+2. Second-order kernel equals the convolution of two first-order kernels
+  [PASS] h_alpha * h_beta (max err 4.77e-07)
+3. Parameter matching, causality, gradients (small config)
+  [PASS] transformer: params 817,920 vs ref 817,920 (+0.00%)
+  [PASS] transformer: causal (leak 0.0e+00)
+  [PASS] transformer: finite gradient (norm 1.830)
+  [PASS] gru: params 817,436 vs ref 817,920 (-0.06%)
+  [PASS] gru: causal (leak 0.0e+00)
+  [PASS] gru: finite gradient (norm 1.948)
+  [PASS] stateleaky: params 817,952 vs ref 817,920 (+0.00%)
+  [PASS] stateleaky: causal (leak 0.0e+00)
+  [PASS] stateleaky: finite gradient (norm 1.196)
+  [PASS] complex: params 817,436 vs ref 817,920 (-0.06%)
+  [PASS] complex: causal (leak 0.0e+00)
+  [PASS] complex: finite gradient (norm 1.318)
+  [PASS] secondorder: params 818,208 vs ref 817,920 (+0.04%)
+  [PASS] secondorder: causal (leak 0.0e+00)
+  [PASS] secondorder: finite gradient (norm 1.361)
+  [PASS] secondorder-single: forward/backward 
+  [PASS] secondorder-cascade: forward/backward 
+  saved kernel_demo.png
+SELFTEST PASSED
+5 jobs to run (finished runs in 'smoke_results' are skipped)
+[gpu 0] transformer_tiny_T128_s0 ok (33s), 0 queued
+[gpu 0] gru_tiny_T128_s0 ok (37s), 0 queued
+[gpu 0] stateleaky_tiny_T128_s0 ok (42s), 0 queued
+[gpu 1] complex-log_tiny_T128_s0 ok (44s), 0 queued
+[gpu 1] secondorder-dual_tiny_T128_s0 ok (44s), 0 queued
+Finished. All jobs succeeded.
+No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+No artists with labels found to put in legend.  Note that artists whose label start with an underscore are ignored when legend() is called with no argument.
+109 jobs to run (finished runs in 'results' are skipped)
+[gpu 1] transformer_small_T2048_s0 ok (87s), 103 queued
+[gpu 0] transformer_medium_T512_s0 ok (118s), 102 queued
+[gpu 0] stateleaky_medium_T512_s0 ok (141s), 101 queued
+[gpu 1] secondorder-dual_medium_T512_s0 ok (175s), 100 queued
+[gpu 1] complex-log_medium_T512_s0 ok (189s), 99 queued
+[gpu 1] transformer_small_T2048_s1 ok (103s), 98 queued
+[gpu 0] transformer_small_T2048_s2 ok (99s), 97 queued
+[gpu 1] stateleaky_small_T2048_s0 ok (128s), 96 queued
+[gpu 0] stateleaky_small_T2048_s1 ok (128s), 95 queued
+[gpu 0] gru_medium_T512_s0 ok (397s), 94 queued
+[gpu 1] stateleaky_small_T2048_s2 ok (129s), 93 queued
+[gpu 0] complex-log_small_T2048_s0 ok (108s), 92 queued
+[gpu 0] complex-log_small_T2048_s1 ok (107s), 91 queued
+[gpu 1] complex-log_small_T2048_s2 ok (130s), 90 queued
+[gpu 0] secondorder-dual_small_T2048_s0 ok (124s), 89 queued
+[gpu 0] secondorder-dual_small_T2048_s1 ok (129s), 88 queued
+[gpu 0] transformer_small_T1024_s0 ok (87s), 87 queued
+[gpu 0] transformer_small_T1024_s1 ok (87s), 86 queued
+[gpu 1] secondorder-dual_small_T2048_s2 ok (148s), 85 queued
+[gpu 0] transformer_small_T1024_s2 ok (86s), 84 queued
+[gpu 0] gru_small_T2048_s0 ok (640s), 83 queued
+[gpu 1] gru_small_T2048_s1 ok (740s), 82 queued
+[gpu 0] stateleaky_small_T1024_s0 ok (137s), 81 queued
+[gpu 1] gru_small_T2048_s2 ok (755s), 80 queued
+[gpu 1] stateleaky_small_T1024_s1 ok (121s), 79 queued
+[gpu 0] stateleaky_small_T1024_s2 ok (137s), 78 queued
+[gpu 1] complex-log_small_T1024_s0 ok (121s), 77 queued
+[gpu 1] gru_small_T1024_s1 ok (390s), 76 queued
+[gpu 1] complex-log_small_T1024_s1 ok (106s), 75 queued
+[gpu 0] gru_small_T1024_s0 ok (429s), 74 queued
+[gpu 1] secondorder-dual_small_T1024_s0 ok (103s), 73 queued
+[gpu 0] complex-log_small_T1024_s2 ok (123s), 72 queued
+[gpu 0] gru_small_T1024_s2 ok (428s), 71 queued
+[gpu 1] secondorder-dual_small_T1024_s1 ok (99s), 70 queued
+[gpu 0] secondorder-single_small_T1024_s0 ok (79s), 69 queued
+[gpu 1] secondorder-dual_small_T1024_s2 ok (117s), 68 queued
+[gpu 1] secondorder-cascade_small_T1024_s0 ok (113s), 67 queued
+[gpu 0] complex-zero_small_T1024_s0 ok (112s), 66 queued
+[gpu 0] complex-uniform_small_T1024_s0 ok (112s), 65 queued
+[gpu 1] secondorder-single_small_T1024_s1 ok (88s), 64 queued
+[gpu 0] secondorder-cascade_small_T1024_s1 ok (93s), 63 queued
+[gpu 1] complex-zero_small_T1024_s1 ok (81s), 62 queued
+[gpu 1] complex-uniform_small_T1024_s1 ok (104s), 61 queued
+[gpu 1] complex-zero_small_T1024_s2 ok (105s), 60 queued
+[gpu 1] transformer_small_T512_s0 ok (72s), 59 queued
+[gpu 0] secondorder-single_small_T1024_s2 ok (125s), 58 queued
+[gpu 0] secondorder-cascade_small_T1024_s2 ok (127s), 57 queued
+[gpu 0] complex-uniform_small_T1024_s2 ok (108s), 56 queued
+[gpu 1] transformer_small_T512_s1 ok (54s), 55 queued
+[gpu 1] transformer_small_T512_s2 ok (66s), 54 queued
+[gpu 1] stateleaky_small_T512_s1 ok (117s), 53 queued
+[gpu 0] stateleaky_small_T512_s0 ok (135s), 52 queued
+[gpu 1] stateleaky_small_T512_s2 ok (116s), 51 queued
+[gpu 1] gru_small_T512_s0 ok (216s), 50 queued
+[gpu 1] complex-log_small_T512_s0 ok (94s), 49 queued
+[gpu 1] complex-log_small_T512_s2 ok (77s), 48 queued
+[gpu 0] complex-log_small_T512_s1 ok (127s), 47 queued
+[gpu 0] gru_small_T512_s1 ok (278s), 46 queued
+[gpu 0] gru_small_T512_s2 ok (279s), 45 queued
+[gpu 1] secondorder-dual_small_T512_s0 ok (92s), 44 queued
+[gpu 1] secondorder-dual_small_T512_s1 ok (111s), 43 queued
+[gpu 1] secondorder-dual_small_T512_s2 ok (108s), 42 queued
+[gpu 1] complex-uniform_small_T512_s0 ok (74s), 41 queued
+[gpu 0] secondorder-single_small_T512_s0 ok (121s), 40 queued
+[gpu 0] complex-zero_small_T512_s0 ok (119s), 39 queued
+[gpu 0] secondorder-cascade_small_T512_s0 ok (123s), 38 queued
+[gpu 1] secondorder-single_small_T512_s1 ok (94s), 37 queued
+[gpu 1] secondorder-cascade_small_T512_s1 ok (107s), 36 queued
+[gpu 1] complex-zero_small_T512_s1 ok (94s), 35 queued
+[gpu 0] complex-uniform_small_T512_s1 ok (115s), 34 queued
+[gpu 1] complex-zero_small_T512_s2 ok (72s), 33 queued
+[gpu 0] secondorder-single_small_T512_s2 ok (122s), 32 queued
+[gpu 0] secondorder-cascade_small_T512_s2 ok (122s), 31 queued
+[gpu 1] transformer_small_T256_s0 ok (72s), 30 queued
+[gpu 1] complex-uniform_small_T512_s2 ok (94s), 29 queued
+[gpu 1] transformer_small_T256_s2 ok (60s), 28 queued
+[gpu 0] transformer_small_T256_s1 ok (64s), 27 queued
+[gpu 1] stateleaky_small_T256_s0 ok (126s), 26 queued
+[gpu 1] stateleaky_small_T256_s1 ok (126s), 25 queued
+[gpu 1] gru_small_T256_s2 ok (160s), 24 queued
+[gpu 0] stateleaky_small_T256_s2 ok (134s), 23 queued
+[gpu 0] gru_small_T256_s0 ok (206s), 22 queued
+[gpu 0] gru_small_T256_s1 ok (205s), 21 queued
+[gpu 1] complex-log_small_T256_s0 ok (107s), 20 queued
+[gpu 1] complex-log_small_T256_s1 ok (118s), 19 queued
+[gpu 1] complex-log_small_T256_s2 ok (114s), 18 queued
+[gpu 0] secondorder-dual_small_T256_s0 ok (113s), 17 queued
+[gpu 1] transformer_small_T128_s0 ok (51s), 16 queued
+[gpu 0] secondorder-dual_small_T256_s1 ok (132s), 15 queued
+[gpu 0] secondorder-dual_small_T256_s2 ok (132s), 14 queued
+[gpu 1] transformer_small_T128_s1 ok (66s), 13 queued
+[gpu 1] transformer_small_T128_s2 ok (70s), 12 queued
+[gpu 0] gru_small_T128_s0 ok (102s), 11 queued
+[gpu 1] gru_small_T128_s1 ok (96s), 10 queued
+[gpu 0] stateleaky_small_T128_s0 ok (111s), 9 queued
+[gpu 1] stateleaky_small_T128_s1 ok (106s), 8 queued
+[gpu 1] stateleaky_small_T128_s2 ok (106s), 7 queued
+[gpu 0] gru_small_T128_s2 ok (138s), 6 queued
+[gpu 0] complex-log_small_T128_s0 ok (86s), 5 queued
+[gpu 1] complex-log_small_T128_s1 ok (75s), 4 queued
+[gpu 0] complex-log_small_T128_s2 ok (69s), 3 queued
+[gpu 0] transformer_tiny_T512_s0 ok (56s), 2 queued
+[gpu 0] secondorder-dual_small_T128_s2 ok (87s), 1 queued
+[gpu 0] stateleaky_tiny_T512_s0 ok (57s), 0 queued
+[gpu 1] secondorder-dual_small_T128_s0 ok (121s), 0 queued
+[gpu 1] gru_tiny_T512_s0 ok (104s), 0 queued
+[gpu 1] secondorder-dual_small_T128_s1 ok (125s), 0 queued
+[gpu 0] complex-log_tiny_T512_s0 ok (59s), 0 queued
+[gpu 0] secondorder-dual_tiny_T512_s0 ok (62s), 0 queued
+Finished. All jobs succeeded.
+Full sweep results: 109/109

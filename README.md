@@ -30,3 +30,22 @@ finish. These generated files and the local datasets are ignored by Git.
 `reports/wikitext2-smoke.csv` is the verified five-model smoke snapshot from
 the NVIDIA GB300 run (tiny models, context 128, seed 0, 61 training steps).
 It verifies the pipeline; it is not the full benchmark.
+
+The completed 109-run sweep is archived in Git as an explicit exception to
+the generated-output ignore rules. See [the findings and recommended next
+experiments](reports/wikitext2-full-analysis.md), [the aggregate tables](tables.md),
+and [the full results CSV](figures/summary.csv). Use separate output directories
+for new experiments to preserve the archived snapshot.
+
+## GPU concurrency benchmark
+
+With both GPUs idle and the WikiText-2 token cache already prepared, run
+`env -u LD_LIBRARY_PATH OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 .venv/bin/python -u benchmark_concurrency.py`.
+Each GPU trials 2, 3, and 4 workers in a different order. Every trial uses
+the same 12 runs (two seeds across six GRU, Transformer, and spiking
+configurations at contexts 1,024 and 2,048). Batch size stays at 32,768
+tokens; the default budget is shortened to about 4 million training tokens
+per run for this throughput test. Its scores are not full-sweep results.
+Compare batch wall time and speedup versus 3 workers on the same GPU in
+`concurrency_benchmark/summary.csv`. Use `--out` with a fresh directory to
+repeat the benchmark.

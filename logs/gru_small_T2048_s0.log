@@ -1,0 +1,15 @@
+[gru_small_T2048_s0] params=7,361,020 (reference 7,360,512, diff +0.01%) cfg=Cfg(model='gru', vocab=8192, layers=6, width=256, heads=8, ffn=938, seq_len=2048, dropout=0.1, so_mode='dual', omega_init='log', theta=1.0, sg_k=25.0)
+[gru_small_T2048_s0] step 100/1220 loss 6.036 val_ppl 412.72
+[gru_small_T2048_s0] step 200/1220 loss 5.364 val_ppl 230.47
+[gru_small_T2048_s0] step 300/1220 loss 4.879 val_ppl 161.41
+[gru_small_T2048_s0] step 400/1220 loss 4.632 val_ppl 128.67
+[gru_small_T2048_s0] step 500/1220 loss 4.371 val_ppl 111.76
+[gru_small_T2048_s0] step 600/1220 loss 4.317 val_ppl 101.93
+[gru_small_T2048_s0] step 700/1220 loss 4.134 val_ppl 96.18
+[gru_small_T2048_s0] step 800/1220 loss 4.024 val_ppl 92.50
+[gru_small_T2048_s0] step 900/1220 loss 4.061 val_ppl 89.35
+[gru_small_T2048_s0] step 1000/1220 loss 3.861 val_ppl 87.37
+[gru_small_T2048_s0] step 1100/1220 loss 4.096 val_ppl 86.25
+[gru_small_T2048_s0] step 1200/1220 loss 3.777 val_ppl 85.40
+[gru_small_T2048_s0] step 1220/1220 loss 3.896 val_ppl 85.43
+[gru_small_T2048_s0] DONE val_ppl 85.40 test_ppl 87.60 sparsity None E 33754.7 nJ/token step 473.7 ms

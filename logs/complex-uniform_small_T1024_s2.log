@@ -1,0 +1,15 @@
+[complex-uniform_small_T1024_s2] params=7,099,390 (reference 7,098,368, diff +0.01%) cfg=Cfg(model='complex', vocab=8192, layers=6, width=256, heads=8, ffn=1365, seq_len=1024, dropout=0.1, so_mode='dual', omega_init='uniform', theta=1.0, sg_k=25.0)
+[complex-uniform_small_T1024_s2] step 100/1220 loss 6.735 val_ppl 849.23
+[complex-uniform_small_T1024_s2] step 200/1220 loss 6.042 val_ppl 430.03
+[complex-uniform_small_T1024_s2] step 300/1220 loss 5.711 val_ppl 323.73
+[complex-uniform_small_T1024_s2] step 400/1220 loss 5.508 val_ppl 275.40
+[complex-uniform_small_T1024_s2] step 500/1220 loss 5.274 val_ppl 241.17
+[complex-uniform_small_T1024_s2] step 600/1220 loss 5.206 val_ppl 219.60
+[complex-uniform_small_T1024_s2] step 700/1220 loss 5.132 val_ppl 201.52
+[complex-uniform_small_T1024_s2] step 800/1220 loss 4.994 val_ppl 190.19
+[complex-uniform_small_T1024_s2] step 900/1220 loss 4.979 val_ppl 180.85
+[complex-uniform_small_T1024_s2] step 1000/1220 loss 4.924 val_ppl 175.04
+[complex-uniform_small_T1024_s2] step 1100/1220 loss 4.873 val_ppl 171.40
+[complex-uniform_small_T1024_s2] step 1200/1220 loss 4.833 val_ppl 168.41
+[complex-uniform_small_T1024_s2] step 1220/1220 loss 4.787 val_ppl 167.94
+[complex-uniform_small_T1024_s2] DONE val_ppl 167.94 test_ppl 167.78 sparsity 0.6743673651501709 E 30888.3 nJ/token step 49.8 ms

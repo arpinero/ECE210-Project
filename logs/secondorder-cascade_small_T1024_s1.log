@@ -1,0 +1,15 @@
+[secondorder-cascade_small_T1024_s1] params=7,099,390 (reference 7,098,368, diff +0.01%) cfg=Cfg(model='secondorder', vocab=8192, layers=6, width=256, heads=8, ffn=1365, seq_len=1024, dropout=0.1, so_mode='cascade', omega_init='log', theta=1.0, sg_k=25.0)
+[secondorder-cascade_small_T1024_s1] step 100/1220 loss 6.967 val_ppl 1051.88
+[secondorder-cascade_small_T1024_s1] step 200/1220 loss 6.394 val_ppl 575.89
+[secondorder-cascade_small_T1024_s1] step 300/1220 loss 5.928 val_ppl 391.53
+[secondorder-cascade_small_T1024_s1] step 400/1220 loss 5.760 val_ppl 321.13
+[secondorder-cascade_small_T1024_s1] step 500/1220 loss 5.591 val_ppl 284.11
+[secondorder-cascade_small_T1024_s1] step 600/1220 loss 5.481 val_ppl 257.95
+[secondorder-cascade_small_T1024_s1] step 700/1220 loss 5.354 val_ppl 227.72
+[secondorder-cascade_small_T1024_s1] step 800/1220 loss 5.177 val_ppl 211.24
+[secondorder-cascade_small_T1024_s1] step 900/1220 loss 5.188 val_ppl 198.38
+[secondorder-cascade_small_T1024_s1] step 1000/1220 loss 5.132 val_ppl 190.46
+[secondorder-cascade_small_T1024_s1] step 1100/1220 loss 5.080 val_ppl 183.87
+[secondorder-cascade_small_T1024_s1] step 1200/1220 loss 4.966 val_ppl 179.67
+[secondorder-cascade_small_T1024_s1] step 1220/1220 loss 5.054 val_ppl 178.93
+[secondorder-cascade_small_T1024_s1] DONE val_ppl 178.93 test_ppl 177.99 sparsity 0.4664653673783713 E 30980.2 nJ/token step 39.8 ms

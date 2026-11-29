@@ -1,0 +1,15 @@
+[secondorder-dual_small_T512_s2] params=6,966,268 (reference 6,967,296, diff -0.01%) cfg=Cfg(model='secondorder', vocab=8192, layers=6, width=256, heads=8, ffn=1194, seq_len=512, dropout=0.1, so_mode='dual', omega_init='log', theta=1.0, sg_k=25.0)
+[secondorder-dual_small_T512_s2] step 100/1220 loss 6.713 val_ppl 813.89
+[secondorder-dual_small_T512_s2] step 200/1220 loss 5.916 val_ppl 377.55
+[secondorder-dual_small_T512_s2] step 300/1220 loss 5.620 val_ppl 287.45
+[secondorder-dual_small_T512_s2] step 400/1220 loss 5.363 val_ppl 242.43
+[secondorder-dual_small_T512_s2] step 500/1220 loss 5.196 val_ppl 212.50
+[secondorder-dual_small_T512_s2] step 600/1220 loss 5.080 val_ppl 191.42
+[secondorder-dual_small_T512_s2] step 700/1220 loss 4.868 val_ppl 175.51
+[secondorder-dual_small_T512_s2] step 800/1220 loss 4.833 val_ppl 163.95
+[secondorder-dual_small_T512_s2] step 900/1220 loss 4.775 val_ppl 156.79
+[secondorder-dual_small_T512_s2] step 1000/1220 loss 4.672 val_ppl 151.09
+[secondorder-dual_small_T512_s2] step 1100/1220 loss 4.689 val_ppl 147.69
+[secondorder-dual_small_T512_s2] step 1200/1220 loss 4.591 val_ppl 145.06
+[secondorder-dual_small_T512_s2] step 1220/1220 loss 4.697 val_ppl 144.77
+[secondorder-dual_small_T512_s2] DONE val_ppl 144.77 test_ppl 146.33 sparsity 0.6405733073477358 E 28596.9 nJ/token step 50.1 ms

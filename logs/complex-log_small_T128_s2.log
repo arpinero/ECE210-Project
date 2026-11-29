@@ -1,0 +1,15 @@
+[complex-log_small_T128_s2] params=6,868,540 (reference 6,868,992, diff -0.01%) cfg=Cfg(model='complex', vocab=8192, layers=6, width=256, heads=8, ffn=1290, seq_len=128, dropout=0.1, so_mode='dual', omega_init='log', theta=1.0, sg_k=25.0)
+[complex-log_small_T128_s2] step 100/1220 loss 6.582 val_ppl 734.44
+[complex-log_small_T128_s2] step 200/1220 loss 5.869 val_ppl 367.09
+[complex-log_small_T128_s2] step 300/1220 loss 5.552 val_ppl 286.58
+[complex-log_small_T128_s2] step 400/1220 loss 5.349 val_ppl 240.57
+[complex-log_small_T128_s2] step 500/1220 loss 5.148 val_ppl 209.43
+[complex-log_small_T128_s2] step 600/1220 loss 5.027 val_ppl 187.31
+[complex-log_small_T128_s2] step 700/1220 loss 4.919 val_ppl 173.46
+[complex-log_small_T128_s2] step 800/1220 loss 4.764 val_ppl 164.37
+[complex-log_small_T128_s2] step 900/1220 loss 4.712 val_ppl 157.29
+[complex-log_small_T128_s2] step 1000/1220 loss 4.668 val_ppl 152.95
+[complex-log_small_T128_s2] step 1100/1220 loss 4.623 val_ppl 149.56
+[complex-log_small_T128_s2] step 1200/1220 loss 4.595 val_ppl 147.56
+[complex-log_small_T128_s2] step 1220/1220 loss 4.589 val_ppl 147.28
+[complex-log_small_T128_s2] DONE val_ppl 147.28 test_ppl 147.78 sparsity 0.6791473620683872 E 29826.8 nJ/token step 20.4 ms

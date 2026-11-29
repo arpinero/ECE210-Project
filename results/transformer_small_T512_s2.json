@@ -1,0 +1,116 @@
+{
+ "name": "transformer_small_T512_s2",
+ "model": "transformer",
+ "size": "small",
+ "seq_len": 512,
+ "seed": 2,
+ "variant": "",
+ "params": 6967296,
+ "ref_params": 6967296,
+ "cfg": {
+  "model": "transformer",
+  "vocab": 8192,
+  "layers": 6,
+  "width": 256,
+  "heads": 8,
+  "ffn": 1024,
+  "seq_len": 512,
+  "dropout": 0.1,
+  "so_mode": "dual",
+  "omega_init": "log",
+  "theta": 1.0,
+  "sg_k": 25.0
+ },
+ "val_ppl": 134.0947843633672,
+ "test_ppl": 135.79392557893468,
+ "firing_rate": NaN,
+ "sparsity": null,
+ "energy_nJ_per_token": 34970.0096,
+ "mac_per_token": 7602176.0,
+ "ac_per_token": 0.0,
+ "step_ms": 25.60156107929999,
+ "tokens_per_step": 32768,
+ "peak_mem_MB": 5601.20947265625,
+ "steps_run": 1220,
+ "wall_s": 63.23490595817566,
+ "history": [
+  {
+   "step": 100,
+   "tokens": 3276800,
+   "train_loss": 6.4875993728637695,
+   "val_ppl": 677.8879735709643
+  },
+  {
+   "step": 200,
+   "tokens": 6553600,
+   "train_loss": 5.956043243408203,
+   "val_ppl": 393.4161360907724
+  },
+  {
+   "step": 300,
+   "tokens": 9830400,
+   "train_loss": 5.678797721862793,
+   "val_ppl": 305.25189680231244
+  },
+  {
+   "step": 400,
+   "tokens": 13107200,
+   "train_loss": 5.438584327697754,
+   "val_ppl": 251.05019801106556
+  },
+  {
+   "step": 500,
+   "tokens": 16384000,
+   "train_loss": 5.222052574157715,
+   "val_ppl": 212.67084405189135
+  },
+  {
+   "step": 600,
+   "tokens": 19660800,
+   "train_loss": 5.103261470794678,
+   "val_ppl": 188.44973928071477
+  },
+  {
+   "step": 700,
+   "tokens": 22937600,
+   "train_loss": 4.988561630249023,
+   "val_ppl": 169.67310250729324
+  },
+  {
+   "step": 800,
+   "tokens": 26214400,
+   "train_loss": 4.839870452880859,
+   "val_ppl": 156.1300326050295
+  },
+  {
+   "step": 900,
+   "tokens": 29491200,
+   "train_loss": 4.743816375732422,
+   "val_ppl": 147.67355601153287
+  },
+  {
+   "step": 1000,
+   "tokens": 32768000,
+   "train_loss": 4.643176078796387,
+   "val_ppl": 141.7167491170769
+  },
+  {
+   "step": 1100,
+   "tokens": 36044800,
+   "train_loss": 4.619719505310059,
+   "val_ppl": 137.70571884658898
+  },
+  {
+   "step": 1200,
+   "tokens": 39321600,
+   "train_loss": 4.700617790222168,
+   "val_ppl": 134.4668646900535
+  },
+  {
+   "step": 1220,
+   "tokens": 39976960,
+   "train_loss": 4.625500202178955,
+   "val_ppl": 134.0947843633672
+  }
+ ]
+}

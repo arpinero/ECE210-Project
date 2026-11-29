@@ -1,0 +1,15 @@
+[transformer_small_T256_s1] params=6,901,760 (reference 6,901,760, diff +0.00%) cfg=Cfg(model='transformer', vocab=8192, layers=6, width=256, heads=8, ffn=1024, seq_len=256, dropout=0.1, so_mode='dual', omega_init='log', theta=1.0, sg_k=25.0)
+[transformer_small_T256_s1] step 100/1220 loss 6.462 val_ppl 630.77
+[transformer_small_T256_s1] step 200/1220 loss 5.873 val_ppl 370.96
+[transformer_small_T256_s1] step 300/1220 loss 5.553 val_ppl 279.99
+[transformer_small_T256_s1] step 400/1220 loss 5.299 val_ppl 224.09
+[transformer_small_T256_s1] step 500/1220 loss 5.096 val_ppl 186.38
+[transformer_small_T256_s1] step 600/1220 loss 4.887 val_ppl 163.28
+[transformer_small_T256_s1] step 700/1220 loss 4.847 val_ppl 148.01
+[transformer_small_T256_s1] step 800/1220 loss 4.746 val_ppl 137.64
+[transformer_small_T256_s1] step 900/1220 loss 4.586 val_ppl 130.29
+[transformer_small_T256_s1] step 1000/1220 loss 4.562 val_ppl 125.50
+[transformer_small_T256_s1] step 1100/1220 loss 4.496 val_ppl 122.31
+[transformer_small_T256_s1] step 1200/1220 loss 4.535 val_ppl 119.70
+[transformer_small_T256_s1] step 1220/1220 loss 4.484 val_ppl 119.32
+[transformer_small_T256_s1] DONE val_ppl 119.32 test_ppl 121.02 sparsity None E 33161.2 nJ/token step 23.7 ms
