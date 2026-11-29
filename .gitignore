@@ -1,0 +1,25 @@
+# Local Python environment and bytecode
+/.venv/
+__pycache__/
+*.py[cod]
+
+# Downloaded and tokenized datasets
+/data_cache/
+/dataset_source/
+
+# Generated experiment output (keep curated summaries in reports/)
+/results/
+/figures/
+/selftest/
+/smoke_results/
+/smoke_figures/
+/preflight_results/
+/smoke_tables.md
+/tables.md
+
+# Runtime logs and process IDs
+/logs/
+/smoke_logs/
+/preflight_logs/
+*.log
+*.pid
